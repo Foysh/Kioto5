@@ -72,7 +72,7 @@
     $('#more').innerHTML = (more ? '<button type="button" class="btn s" data-more>Показать ещё</button> ' : '') +
       (ql || sc || state.cat !== 'all' ? '<button type="button" class="btn s ghost" data-rs>Сбросить фильтры</button>' : '');
     const from = mode === 'all' ? 0 : mode === 'new' ? state.shown - PAGE : Infinity;
-    $('#grid').innerHTML = list.map((p, i) => `<div class="card prod${i >= from ? ' fresh' : ''}" style="--i:${(i - from) % 8}"><div class="im" data-o="${p.id}" role="button" tabindex="0" aria-label="Открыть: ${esc(p.n)}"><span class="pill">${esc(PILL(p))}</span><img ${IMG} data-id="${p.id}" src="${timg(p.id)}" alt="${esc(p.n)}"></div><div class="bd"><h3>${esc(p.n)}</h3><div class="meta">${SHORT[p.c]} · № ${p.id}</div><div class="row"><button type="button" class="btn s" data-a="${p.id}">В заявку</button></div></div></div>`).join('')
+    $('#grid').innerHTML = list.map((p, i) => `<div class="card prod${i >= from ? ' fresh' : ''}" style="--i:${(i - from) % 8}"><div class="im" data-o="${p.id}" role="button" tabindex="0" aria-label="Открыть: ${esc(p.n)}"><span class="pill">${esc(PILL(p))}</span><img ${IMG} data-id="${p.id}" src="${timg(p.id)}" alt="${esc(p.n)}"></div><div class="bd"><h3>${esc(p.n)}</h3><div class="meta">${SHORT[p.c]} · №&nbsp;${p.id}</div><div class="row"><button type="button" class="btn s" data-a="${p.id}">В заявку</button></div></div></div>`).join('')
       || '<div class="empty"><b>京</b><h3>Ничего не нашлось</h3><p>Попробуйте другое название, номер или масштаб — или сбросьте фильтры.</p></div>';
     syncUrl(q, sc);
   }
@@ -103,7 +103,7 @@
       return;
     }
     const D = d.dataset;
-    if (D.c) { state.cat = D.c; state.shown = PAGE; render('all'); }
+    if (D.c) { state.cat = D.c; state.shown = PAGE; render('all'); d.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
     if (D.more !== undefined) { state.shown += PAGE; render('new'); }
     if (D.rs !== undefined) { state.cat = 'all'; state.shown = PAGE; $('#q').value = ''; $('#sc').value = ''; render('all'); }
     if (D.o) openModal(D.o);
@@ -143,7 +143,7 @@
   addEventListener('storage', e => { if (e.key === 'kh') renderCart(); });
 
   /* ---------- старт ---------- */
-  $('#chips').innerHTML = [['all', 'Все'], ...Object.entries(SHORT), ['ltd', 'Лимитированные']].map(([k, v]) => `<button type="button" class="chip" data-c="${k}" aria-pressed="false">${v}</button>`).join('');
+  $('#chips').innerHTML = [['all', 'Все'], ...Object.entries(SHORT), ['ltd', 'Лимитированные']].map(([k, v]) => `<button type="button" class="chip" data-c="${k}" aria-pressed="false">${v}<span class="cn">${k === 'all' ? P.length : k === 'ltd' ? P.filter(p => /Limited/.test(p.n)).length : P.filter(p => p.c === k).length}</span></button>`).join('');
   $('#sc').innerHTML = '<option value="">Все масштабы</option>' + [...new Set(P.map(p => p.s).filter(s => s !== '—'))].map(s => `<option>${s}</option>`).join('');
   if (params.get('q')) $('#q').value = params.get('q').slice(0, 60);
   if ([...$('#sc').options].some(o => o.value === params.get('sc'))) $('#sc').value = params.get('sc');

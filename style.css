@@ -357,11 +357,11 @@ img[data-id],.cat .bg,.prod img{transition:opacity .6s,transform .45s var(--ease
 /* ===== v5: иероглифы на фоне, прогресс слайдера, шапка, переходы ===== */
 .bgk{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;user-select:none;font-weight:900;line-height:1;font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP","Noto Sans JP","Meiryo",sans-serif;animation:fade 2s .3s both}
 .bgk span{position:absolute;display:block;writing-mode:vertical-rl;letter-spacing:.06em;will-change:transform;animation:drift 22s ease-in-out infinite alternate}
-.bgk .k1{right:-.5vw;top:6vh;font-size:clamp(150px,21vw,320px);color:rgba(30,31,36,.04);transform:translate3d(0,calc(var(--sy,0)*-.05px),0)}
-.bgk .k2{left:-1.5vw;bottom:-8vh;font-size:clamp(130px,17vw,270px);color:rgba(204,59,39,.045);animation-duration:28s;animation-direction:alternate-reverse;transform:translate3d(0,calc(var(--sy,0)*-.03px),0)}
+.bgk .k1{right:-.5vw;bottom:-10vh;top:auto;font-size:clamp(150px,21vw,320px);color:rgba(30,31,36,.04);transform:translate3d(0,calc(var(--sy,0)*-.05px),0)}
+.bgk .k2{left:-1.5vw;top:34vh;bottom:auto;font-size:clamp(130px,17vw,270px);color:rgba(204,59,39,.045);animation-duration:28s;animation-direction:alternate-reverse;transform:translate3d(0,calc(var(--sy,0)*-.03px),0)}
 .bgk .k3{left:41vw;top:-4vh;font-size:clamp(70px,8vw,130px);color:rgba(43,111,95,.05);animation-duration:34s;transform:translate3d(0,calc(var(--sy,0)*.04px),0)}
 @keyframes drift{from{translate:0 -12px}to{translate:0 16px}}
-@media(max-width:700px){.bgk .k1{font-size:140px;right:-14px;top:12vh}.bgk .k2{font-size:120px;left:-12px;bottom:-4vh}.bgk .k3{display:none}}
+@media(max-width:700px){.bgk .k1{font-size:140px;right:-14px;bottom:-6vh;top:auto}.bgk .k2{font-size:120px;left:-12px;top:44vh;bottom:auto}.bgk .k3{display:none}}
 @media print{.bgk,.prog{display:none}}
 
 /* прогресс слайдера: активная точка плавно заполняется до смены слайда */
@@ -484,3 +484,22 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red);box
 
 @media print{.bgk,.prog,.toast,.top,.navpill{display:none!important}.dark:before,.dark:after{display:none}}
 @media(prefers-reduced-motion:reduce){.navpill,.toast,.btn:before{transition:none}.prod .im,.kimg .im{animation:none!important}.empty,input[aria-invalid=true]{animation:none}}
+
+/* ===== v7: выравнивание, планшеты и телефоны, живой первый экран ===== */
+a.card{display:flex;flex-direction:column}
+.card .more{margin-top:auto;padding-top:14px}
+.chip .cn{margin-left:6px;font-weight:700;opacity:.5}.chip.on .cn,.chip:hover .cn{opacity:.8}
+
+/* первый экран: лёгкое «дыхание» от движения курсора (без наклонов) */
+.hero .sun{translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-16px);transition:translate .8s var(--ease)}
+.hero .photo:before{translate:calc(var(--px,0)*10px) calc(var(--py,0)*10px);transition:inset .5s var(--ease),translate .7s var(--ease)}
+.hero .stamp{translate:calc(var(--px,0)*-9px) calc(var(--py,0)*-9px);transition:translate .7s var(--ease)}
+
+@media(max-width:900px){.photo{max-width:520px;margin-inline:auto}.stamp{left:12px}}
+@media(max-width:700px){
+  .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools>*{min-width:0;width:100%}#q{grid-column:1/-1}.tools select{padding:14px 32px 14px 14px;font-size:14.5px;background-position:right 12px center;text-overflow:ellipsis}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:24px;margin-inline:-24px;padding:2px 24px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 28px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.hero .sun,.hero .photo:before,.hero .stamp{translate:none;transition:none}}

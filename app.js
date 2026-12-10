@@ -139,3 +139,12 @@ addEventListener('storage',e=>{if(e.key==='kh')badge()});
   const on=e=>{const a=e.target.closest&&e.target.closest('a');if(!a||a.classList.contains('on')||a.classList.contains('cartlnk'))return hide();to(a)};
   n.addEventListener('pointerover',on);n.addEventListener('focusin',on);n.addEventListener('pointerleave',hide);n.addEventListener('focusout',hide);
 })();
+
+/* ---------- первый экран реагирует на курсор ---------- */
+(()=>{
+  const h=document.querySelector('.hero');
+  if(!h||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let raf=0;
+  h.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=h.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))})});
+  h.addEventListener('pointerleave',()=>{h.style.setProperty('--px',0);h.style.setProperty('--py',0)});
+})();
